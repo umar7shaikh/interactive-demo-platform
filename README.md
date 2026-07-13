@@ -62,12 +62,12 @@ The creator app and a capture extension talk to a Fastify API split into feature
 - Text to speech behind an interface: Kokoro-82M and KittenTTS via a Python sidecar, plus a mock
 - Storage abstraction over local disk or S3-compatible object storage
 
-## What is weak, and what I would change
+## On the roadmap
 
-- **Some paths still assume a single instance.** Rate limiting is in-memory and media is served from the app in dev. Production needs a shared rate-limit store and signed object-storage or CDN URLs for media, which the storage abstraction leaves room for but does not yet do.
-- **Publishing is inline.** Deriving the viewer payload happens in the request. That is fine at current sizes, but a heavy publish should go to a background job. The architecture leaves room for a queue, there just is not one yet.
-- **Test coverage is uneven.** There is an end-to-end test on the API, but the editor's graph operations (add, reorder, branch, delete) deserve far more direct testing than they have.
-- **Observability is just request logging.** No metrics or tracing, so diagnosing a slow publish or a viewer issue means reading logs.
+- **Multi-instance readiness.** A shared rate-limit store and signed object-storage or CDN URLs for media, moving off the single-instance assumptions the storage abstraction already leaves room for.
+- **Background publishing.** Moving the publish-and-derive step onto a queue so heavy demos publish without holding the request, which the architecture is already shaped for.
+- **Direct tests for the editor graph.** Covering the add, reorder, branch, and delete operations that sit at the core of the model.
+- **Metrics and tracing** on the publish and viewer paths, so a slow publish is visible rather than something to reconstruct from logs.
 
 ## Screenshots
 
