@@ -69,16 +69,8 @@ The creator app and a capture extension talk to a Fastify API split into feature
 - **Direct tests for the editor graph.** Covering the add, reorder, branch, and delete operations that sit at the core of the model.
 - **Metrics and tracing** on the publish and viewer paths, so a slow publish is visible rather than something to reconstruct from logs.
 
-## Screenshots
+## Walkthrough
 
-Capture these three, save them under `screenshots/` with these names:
+<video src="https://github.com/umar7shaikh/interactive-demo-platform/raw/main/screenshots/recorded-walkthrough%20%281%29.mp4" controls muted></video>
 
-- `screenshots/editor.png` — the editor with a captured step on the canvas and a callout being edited.
-- `screenshots/steps.png` — the steps rail or graph view showing several steps and the flow between them.
-- `screenshots/viewer.png` — the public viewer: a shared demo as an end user sees it, mid-walkthrough with the spotlight on an element.
-
-<!--
-![Editor](screenshots/editor.png)
-![Steps](screenshots/steps.png)
-![Viewer](screenshots/viewer.png)
--->
+If the player does not load, [download or view the walkthrough](screenshots/recorded-walkthrough%20%281%29.mp4).
